@@ -22,28 +22,28 @@ int main()
     char next_waypoint;
     int distance = 0;
     int current_location = 0; // we start on the red waypoint
-    // while (file >> next_waypoint) // citesc fiecare waypoint din program
-    // {
-    //     // roygbv
-    //     int count = 0;
-    //     size_t index = succession.find(next_waypoint);
-    //     if (index == current_location)
-    //     {
-    //         count = succession.size();
-    //     }
-    //     else if (index < current_location)
-    //     {
-    //         count = succession.size() - current_location + index;
-    //     }
-    //     else
-    //     {
-    //         count = index - current_location;
-    //     }
-    //     current_location = index;
+    while (file >> next_waypoint) // citesc fiecare waypoint din program
+    {
+        // roygbv
+        int count = 0;
+        size_t index = succession.find(next_waypoint);
+        if (index == current_location)
+        {
+            count = succession.size();
+        }
+        else if (index < current_location)
+        {
+            count = succession.size() - current_location + index;
+        }
+        else
+        {
+            count = index - current_location;
+        }
+        current_location = index;
 
-    //     distance += count;
-    // }
-    // std::cout << distance << "\n";
+        distance += count;
+    }
+    std::cout << distance << "\n";
 
     std::vector<Instruction> instructions;
     while (file >> next_waypoint)

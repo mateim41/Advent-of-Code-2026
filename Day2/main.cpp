@@ -21,7 +21,7 @@ int main()
     std::string succession = "roygbv";
     char next_waypoint;
     int distance = 0;
-    int current_location = 0; // we start on the red waypoint
+    int current_location = 0;     // we start on the red waypoint
     while (file >> next_waypoint) // citesc fiecare waypoint din program
     {
         // roygbv
@@ -80,7 +80,7 @@ int main()
             else if (idx > current_location)
                 distance += (idx - current_location) + succession.size() * (it->apparitions - 1);
             else if (idx < current_location) // nu se va intampla dar ca sa fie
-                distance += (succession.size() - current_location + idx) + succession.size()* (it->apparitions - 1);
+                distance += (succession.size() - current_location + idx) + succession.size() * (it->apparitions - 1);
             current_location = idx;
         }
     }

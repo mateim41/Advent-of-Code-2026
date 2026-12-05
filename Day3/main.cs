@@ -2,13 +2,13 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace Day3;
+namespace Day3; // ProjectName.CheckForSquares
 
 internal class Program
 {
     static void Main(string[] args)
     {
-        List<string> grid = [.. from row in File.ReadAllLines("./inputs/196sq_rotated.txt") select row];
+        List<string> grid = [.. from row in File.ReadAllLines("./inputs/input.txt") select row];
         File.WriteAllText("output.txt", string.Join('\n', grid));
         int numberOfSquares = 0;
 
@@ -76,34 +76,35 @@ internal class Program
                     numberOfRotatedSquares++;
             }
             // vreau sa verific oricum daca exista vreun patrat rotit
-            for (int x = startRow; x < grid.Count; x++)
+            int temp = startRow;
+            while (temp < grid.Count)
             {
-                int k = x + 1; bool found = false;
+                int currentRow = temp + 1; bool found = false;
                 while (!found)
                 {
-                    if (k == grid.Count)
+                    if (currentRow == grid.Count)
                         break;
-                    if (grid[k][j] == '#')
+                    if (grid[currentRow][j] == '#')
                         found = true;
                     else
-                        k++;
+                        currentRow++;
                 }
-                if (k != grid.Count)
-                {
-                    int rotatedDistance = k - x;
-                    if (x + rotatedDistance > grid.Count - 1
-                    || k + distance + 1 > grid.Count - 1
-                    || x + distance + 1 > grid.Count - 1
-                    || j - rotatedDistance < 0
-                    || startIndex - rotatedDistance < 0)
-                        continue;
+                int rotatedDistance = currentRow - startRow;
+                temp = currentRow;
+                
+                if (currentRow == grid.Count ||
+                    currentRow + distance + 1 >= grid.Count ||
+                    currentRow - rotatedDistance < 0 ||
+                    currentRow + distance + 1 - rotatedDistance < 0 ||
+                    startIndex - rotatedDistance < 0)
+                    continue;
 
-                    char corner2 = grid[x + rotatedDistance][j]; // daca este #
-                    char corner3 = grid[k + distance + 1][j - rotatedDistance];
-                    char corner4 = grid[x + distance + 1][startIndex - rotatedDistance];
-                    if (corner3 == '#' && corner4 == '#')
-                        numberOfRotatedSquares++;
-                }
+                char corner2 = grid[currentRow][j];
+                char corner3 = grid[currentRow + distance + 1][j - rotatedDistance];
+                char corner4 = grid[currentRow + distance + 1 - rotatedDistance][startIndex - rotatedDistance];
+                if (corner2 == '#' && corner3 == '#' && corner4 == '#')
+                    numberOfRotatedSquares++;
+                
             }
         }
 
